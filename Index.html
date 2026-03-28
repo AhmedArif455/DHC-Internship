@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand - E-commerce Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0D6EFD',
+                            light: '#F7FAFC',
+                            dark: '#1C1C1C',
+                            gray: '#8B96A5',
+                            orange: '#FF9017',
+                            green: '#00B517',
+                            nav: '#F2F4F5'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-menu {
+            transition: all 0.2s ease-in-out;
+            transform-origin: top;
+            opacity: 0;
+            transform: scaleY(0.95);
+            pointer-events: none;
+            visibility: hidden;
+        }
+        .dropdown-menu.active {
+            opacity: 1;
+            transform: scaleY(1);
+            pointer-events: auto;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-brand-dark font-sans antialiased">
+
+    <!-- Top Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="container mx-auto px-4 h-20 flex items-center justify-between gap-4">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 flex-shrink-0 group">
+              <a href="Index.html"><img src="./assets/logo-colored.svg" alt="logo"></a>
+
+            </a>
+
+            <!-- Search Bar -->
+            <div class="hidden md:flex flex-1 max-w-2xl relative">
+                <div class="flex w-full border-2 border-brand-blue rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-blue-200 transition-all">
+                    <input type="text" placeholder="Search" class="w-full px-4 py-2.5 outline-none text-gray-600">
+                    <div class="border-l border-gray-300 bg-white px-3 flex items-center cursor-pointer hover:bg-gray-50 transition-colors relative group" id="search-category-btn">
+                        <span class="text-gray-600 text-sm mr-2">All category</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-gray-400 group-hover:rotate-180 transition-transform"></i>
+                        
+                        <!-- Search Category Dropdown -->
+                        <div class="dropdown-menu absolute top-full right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-xl z-50 py-2">
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">Electronics</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">Clothing</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">Home & Garden</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">Sports</a>
+                        </div>
+                    </div>
+                    <button class="bg-brand-blue text-white px-6 font-medium hover:bg-blue-700 active:bg-blue-800 transition-colors">
+                        Search
+                    </button>
+                </div>
+            </div>
+
+            <!-- Icons -->
+            <div class="flex items-center gap-6 text-gray-500">
+                <div class="flex flex-col items-center gap-1 cursor-pointer hover:text-brand-blue transition-colors hidden sm:flex group">
+                    <i class="fa-regular fa-user text-xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs">Profile</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 cursor-pointer hover:text-brand-blue transition-colors hidden sm:flex group">
+                    <i class="fa-regular fa-comment-dots text-xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs">Message</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 cursor-pointer hover:text-brand-blue transition-colors hidden sm:flex group">
+                    <i class="fa-regular fa-heart text-xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs">Orders</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 cursor-pointer hover:text-brand-blue transition-colors relative group">
+                    <i class="fa-solid fa-cart-shopping text-xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs">My cart</span>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center animate-bounce">2</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Search -->
+        <div class="md:hidden px-4 pb-4">
+            <div class="flex w-full border border-gray-300 rounded-md overflow-hidden focus-within:border-brand-blue focus-within:ring-2 focus-within:ring-blue-200 transition-all">
+                <input type="text" placeholder="Search products..." class="w-full px-3 py-2 outline-none text-sm">
+                <button class="bg-brand-blue text-white px-4 active:bg-blue-800"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Secondary Navigation -->
+    <nav class="bg-brand-nav border-b border-gray-200 relative z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-12">
+                <!-- Left Side Menu -->
+                <div class="flex items-center gap-1 md:gap-6 overflow-x-auto hide-scroll w-full md:w-auto">
+                    <button id="all-categories-btn" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-200 transition-colors text-sm font-medium text-gray-700 whitespace-nowrap active:bg-gray-300">
+                        <i class="fa-solid fa-bars"></i>
+                        <span>All category</span>
+                    </button>
+                    
+                    <a href="#" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-200/50 rounded transition-colors whitespace-nowrap">Hot offers</a>
+                    <a href="#" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-200/50 rounded transition-colors whitespace-nowrap">Gift boxes</a>
+                    <a href="#" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-200/50 rounded transition-colors whitespace-nowrap">Projects</a>
+                    <a href="#" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-200/50 rounded transition-colors whitespace-nowrap">Menu item</a>
+                    
+                    <!-- Help Dropdown -->
+                    <div class="relative" id="help-dropdown-container">
+                        <button id="help-btn" class="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-200/50 rounded transition-colors whitespace-nowrap">
+                            Help
+                            <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" id="help-icon"></i>
+                        </button>
+                        <div id="help-menu" class="dropdown-menu absolute top-full left-0 mt-1 w-48 bg-white border border-gray-200 rounded-lg shadow-xl py-2 z-50">
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700 flex items-center gap-2">
+                                <i class="fa-regular fa-circle-question text-gray-400"></i> Help Center
+                            </a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700 flex items-center gap-2">
+                                <i class="fa-solid fa-truck text-gray-400"></i> Track Order
+                            </a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700 flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-left text-gray-400"></i> Returns
+                            </a>
+                            <div class="border-t border-gray-100 my-1"></div>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700 flex items-center gap-2">
+                                <i class="fa-regular fa-envelope text-gray-400"></i> Contact Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side Controls -->
+                <div class="hidden md:flex items-center gap-4 border-l border-gray-300 pl-4 ml-4">
+                    <div class="relative" id="lang-dropdown-container">
+                        <button id="lang-btn" class="flex items-center gap-2 text-sm text-gray-700 hover:text-brand-blue transition-colors">
+                            <span>English, USD</span>
+                            <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" id="lang-icon"></i>
+                        </button>
+                        <div id="lang-menu" class="dropdown-menu absolute top-full right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-xl py-2 z-50">
+                            <div class="px-4 py-2 text-xs font-semibold text-gray-400 uppercase">Language</div>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700 bg-blue-50 text-brand-blue">English</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">Español</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">Deutsch</a>
+                            <div class="border-t border-gray-100 my-1"></div>
+                            <div class="px-4 py-2 text-xs font-semibold text-gray-400 uppercase">Currency</div>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700 bg-blue-50 text-brand-blue">USD ($)</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">EUR (€)</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">GBP (£)</a>
+                        </div>
+                    </div>
+
+                    <div class="relative" id="ship-dropdown-container">
+                        <button id="ship-btn" class="flex items-center gap-2 text-sm text-gray-700 hover:text-brand-blue transition-colors">
+                            <span>Ship to</span>
+                            <img src="https://flagcdn.com/w20/de.png" alt="Germany" class="w-5 h-auto rounded-sm shadow-sm">
+                            <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200" id="ship-icon"></i>
+                        </button>
+                        <div id="ship-menu" class="dropdown-menu absolute top-full right-0 mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-xl py-2 z-50 max-h-80 overflow-y-auto">
+                            <div class="px-4 py-2 text-xs font-semibold text-gray-400 uppercase">Select Region</div>
+                            <a href="#" class="flex items-center gap-3 px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">
+                                <img src="https://flagcdn.com/w20/de.png" class="w-5 rounded-sm"> Germany
+                            </a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">
+                                <img src="https://flagcdn.com/w20/us.png" class="w-5 rounded-sm"> United States
+                            </a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">
+                                <img src="https://flagcdn.com/w20/gb.png" class="w-5 rounded-sm"> United Kingdom
+                            </a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">
+                                <img src="https://flagcdn.com/w20/fr.png" class="w-5 rounded-sm"> France
+                            </a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">
+                                <img src="https://flagcdn.com/w20/it.png" class="w-5 rounded-sm"> Italy
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mega Menu -->
+        <div id="mega-menu" class="hidden absolute top-full left-0 w-full bg-white border-b border-gray-200 shadow-xl z-30">
+            <div class="container mx-auto px-4 py-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-laptop text-brand-blue"></i> Electronics
+                        </h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Smartphones</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Laptops</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Cameras</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Accessories</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-shirt text-brand-blue"></i> Clothing
+                        </h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Men's Wear</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Women's Wear</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Kids</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Shoes</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-couch text-brand-blue"></i> Home
+                        </h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Furniture</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Decor</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Kitchen</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Lighting</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-basketball text-brand-blue"></i> Sports
+                        </h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Fitness</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Outdoor</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Cycling</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Swimming</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-paw text-brand-blue"></i> Pets
+                        </h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Dog Supplies</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Cat Supplies</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Fish & Aquatic</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Small Pets</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-industry text-brand-blue"></i> Industrial
+                        </h3>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Machinery</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Tools</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Hardware</a></li>
+                            <li><a href="#" class="hover:text-brand-blue block py-1">Safety</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6 space-y-8">
+
+        <!-- Hero Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 h-auto lg:h-[400px]">
+            <!-- Sidebar Categories -->
+            <div class="lg:col-span-2 bg-white rounded-lg shadow-sm p-4 hidden lg:block overflow-y-auto">
+                <ul class="space-y-3 text-sm text-gray-600 font-medium">
+                    <li class="flex justify-between items-center hover:text-brand-blue cursor-pointer bg-blue-50 text-brand-blue p-2 rounded -ml-2 pl-4 transition-colors">
+                        <span>Automobiles</span>
+                    </li>
+                    <li class="flex justify-between items-center hover:text-brand-blue hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors">
+                        <span>Clothes and wear</span>
+                    </li>
+                    <li class="flex justify-between items-center hover:text-brand-blue hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors">
+                        <span>Home interiors</span>
+                    </li>
+                    <li class="flex justify-between items-center hover:text-brand-blue hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors">
+                        <span>Computer and tech</span>
+                    </li>
+                    <li class="flex justify-between items-center hover:text-brand-blue hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors">
+                        <span>Tools, equipments</span>
+                    </li>
+                    <li class="flex justify-between items-center hover:text-brand-blue hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors">
+                        <span>Sports and outdoor</span>
+                    </li>
+                    <li class="flex justify-between items-center hover:text-brand-blue hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors">
+                        <span>Animal and pets</span>
+                    </li>
+                    <li class="flex justify-between items-center hover:text-brand-blue hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors">
+                        <span>Machinery tools</span>
+                    </li>
+                    <li class="flex justify-between items-center hover:text-brand-blue hover:bg-gray-50 cursor-pointer p-2 rounded transition-colors text-brand-blue">
+                        More category <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Main Banner -->
+            <div class="lg:col-span-7 bg-[#D1F4E0] rounded-lg relative overflow-hidden p-8 md:p-12 flex flex-col justify-center group cursor-pointer">
+                <div class="relative z-10 max-w-md transition-transform group-hover:translate-x-2 duration-500">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Latest trending</h2>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Electronic items</h1>
+                    <button class="bg-white text-gray-800 px-6 py-2.5 rounded-md font-medium shadow-sm hover:bg-gray-50 hover:shadow-md transition-all active:scale-95">
+                        Learn more
+                    </button>
+                </div>
+                <img src="./assets/Image/backgrounds/Banner-board-800x420 2.png" alt="Headphones" class="absolute right-0 bottom-0 h-full  object-cover object-center opacity-90 mix-blend-multiply hidden md:block group-hover:scale-105 transition-transform duration-700">
+            </div>
+
+            <!-- Right Side Cards -->
+            <div class="lg:col-span-3 flex flex-col gap-4">
+                <div class="bg-blue-50 rounded-lg p-6 flex-1 flex flex-col justify-center items-center text-center">
+                    <div class="w-12 h-12 bg-gray-200 rounded-full mb-3 flex items-center justify-center text-gray-400">
+                        <i class="fa-regular fa-user text-xl"></i>
+                    </div>
+                    <p class="text-gray-600 mb-1">Hi, user</p>
+                    <p class="text-gray-500 text-sm mb-4">let's get started</p>
+                    <button class="w-full bg-brand-blue text-white py-2 rounded-md text-sm font-medium mb-2 hover:bg-blue-700 active:bg-blue-800 transition-colors shadow-sm hover:shadow">Join now</button>
+                    <button class="w-full bg-white text-brand-blue border border-brand-blue py-2 rounded-md text-sm font-medium hover:bg-blue-50 active:bg-blue-100 transition-colors">Log in</button>
+                </div>
+                
+                <div class="bg-orange-400 rounded-lg p-5 text-white flex-1 flex flex-col justify-center cursor-pointer hover:bg-orange-500 transition-colors group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                    <p class="font-medium leading-tight relative z-10">Get US $10 off with a new supplier</p>
+                </div>
+                <div class="bg-teal-500 rounded-lg p-5 text-white flex-1 flex flex-col justify-center cursor-pointer hover:bg-teal-600 transition-colors group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                    <p class="font-medium leading-tight relative z-10">Send quotes with supplier preferences</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deals and Offers -->
+        <section class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-gray-100">
+                <div class="p-6 flex flex-col justify-between bg-white">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-1">Deals and offers</h3>
+                        <p class="text-gray-500 text-sm mb-4">Hygiene equipments</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <div class="bg-gray-700 text-white rounded p-2 text-center min-w-[40px]">
+                            <span class="block text-lg font-bold leading-none">04</span>
+                            <span class="text-[10px]">Days</span>
+                        </div>
+                        <div class="bg-gray-700 text-white rounded p-2 text-center min-w-[40px]">
+                            <span class="block text-lg font-bold leading-none">13</span>
+                            <span class="text-[10px]">Hour</span>
+                        </div>
+                        <div class="bg-gray-700 text-white rounded p-2 text-center min-w-[40px]">
+                            <span class="block text-lg font-bold leading-none">34</span>
+                            <span class="text-[10px]">Min</span>
+                        </div>
+                        <div class="bg-gray-700 text-white rounded p-2 text-center min-w-[40px]">
+                            <span class="block text-lg font-bold leading-none">56</span>
+                            <span class="text-[10px]">Sec</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 text-center group cursor-pointer hover:bg-gray-50 transition-colors">
+                    <div class="h-32 mb-3 flex items-center justify-center">
+                        <img src="./assets/Image/tech/8.png" alt="Watch" class="h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform">
+                    </div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Smart watches</h4>
+                    <span class="inline-block bg-red-100 text-red-600 text-xs font-bold px-2 py-1 rounded-full">-25%</span>
+                </div>
+
+                <div class="p-4 text-center group cursor-pointer hover:bg-gray-50 transition-colors">
+                    <div class="h-32 mb-3 flex items-center justify-center">
+                        <img src="./assets/Image/tech/image 34.png" alt="Laptop" class="h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform">
+                    </div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Laptops</h4>
+                    <span class="inline-block bg-red-100 text-red-600 text-xs font-bold px-2 py-1 rounded-full">-15%</span>
+                </div>
+
+                <div class="p-4 text-center group cursor-pointer hover:bg-gray-50 transition-colors">
+                    <div class="h-32 mb-3 flex items-center justify-center">
+                        <img src="./assets/Image/tech/6.png" alt="Camera" class="h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform">
+                    </div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">GoPro cameras</h4>
+                    <span class="inline-block bg-red-100 text-red-600 text-xs font-bold px-2 py-1 rounded-full">-40%</span>
+                </div>
+
+                <div class="p-4 text-center group cursor-pointer hover:bg-gray-50 transition-colors">
+                    <div class="h-32 mb-3 flex items-center justify-center">
+                        <img src="./assets/Image/tech/image 29.png" alt="Headphones" class="h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform">
+                    </div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Headphones</h4>
+                    <span class="inline-block bg-red-100 text-red-600 text-xs font-bold px-2 py-1 rounded-full">-25%</span>
+                </div>
+
+                <div class="p-4 text-center group cursor-pointer hover:bg-gray-50 transition-colors">
+                    <div class="h-32 mb-3 flex items-center justify-center">
+                        <img src="./assets/Image/tech/image 23.png" alt="Canon" class="h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform">
+                    </div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Canon cameras</h4>
+                    <span class="inline-block bg-red-100 text-red-600 text-xs font-bold px-2 py-1 rounded-full">-25%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Blocks -->
+    <div class="grid grid-cols-1 gap-6">
+    <div class="bg-white rounded-lg shadow-sm border border-gray-100 flex flex-col lg:flex-row overflow-hidden">
+        <div class="lg:w-1/4 bg-gray-100 p-6 flex flex-col justify-between relative overflow-hidden min-h-[200px]">
+            <div class="relative z-10">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Home and<br> outdoors</h3>
+                <button class="bg-white px-4 py-2 rounded-md text-sm font-medium shadow-sm hover:bg-gray-50 mt-4 active:scale-95 transition-transform">Source now</button>
+            </div>
+            <img src="./assets/Image/backgrounds/Group 969.png" class="absolute inset-0 w-full h-full object-cover opacity-50" alt="Electronics">
+        </div>
+        
+        <div class="lg:w-3/4 grid grid-cols-2 md:grid-cols-4 divide-x divide-y divide-gray-100">
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Soft Chairs</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 19</p>
+                </div>
+                <img src="./assets/Image/interior/1.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Sofa & Chairs</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 19</p>
+                </div>
+                <img src="./assets/Image/interior/6.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Kitchen Diaries</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 19</p>
+                </div>
+                <img src="./assets/Image/interior/image 93.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Smart Watches</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 19</p>
+                </div>
+                <img src="./assets/Image/interior/3.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group border-t border-gray-100">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Kitchen Mixer</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 100</p>
+                </div>
+                <img src="./assets/Image/interior/9.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group border-t border-gray-100">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Blenders</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 39</p>
+                </div>
+                <img src="./assets/Image/interior/8.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group border-t border-gray-100">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Home appliance</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 19</p>
+                </div>
+                <img src="./assets/Image/interior/7.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group border-t border-gray-100">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Coffee maker</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 10</p>
+                </div>
+                <img src="./assets/Image/interior/image 89.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm border border-gray-100 flex flex-col lg:flex-row overflow-hidden">
+        <div class="lg:w-1/4 bg-orange-50 p-6 flex flex-col justify-between relative overflow-hidden min-h-[200px]">
+            <div class="relative z-10">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Consumer electronics and gadgets</h3>
+                <button class="bg-white px-4 py-2 rounded-md text-sm font-medium shadow-sm hover:bg-gray-50 mt-4 active:scale-95 transition-transform">Source now</button>
+            </div>
+            <img src="./assets/Image/backgrounds/image 98.png" class="absolute inset-0 w-full h-full object-cover opacity-40" alt="Home">
+        </div>
+        
+        <div class="lg:w-3/4 grid grid-cols-2 md:grid-cols-4 divide-x divide-y divide-gray-100">
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Smart Watches</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 19</p>
+                </div>
+                <img src="./assets/Image/tech/8.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Cameras</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 89</p>
+                </div>
+                <img src="./assets/Image/tech/6.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Headphones</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 10</p>
+                </div>
+                <img src="./assets/Image/tech/image 86.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Smart Watches</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 90</p>
+                </div>
+                <img src="./assets/Image/tech/image 85.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group border-t border-gray-100">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Gaming set</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 35</p>
+                </div>
+                <img src="./assets/Image/tech/image 29.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group border-t border-gray-100">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Laptops and PC</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 340</p>
+                </div>
+                <img src="./assets/Image/tech/image 34.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group border-t border-gray-100">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Smart Phones</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 19</p>
+                </div>
+                <img src="./assets/Image/tech/image 32.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+            <div class="p-4 flex flex-col lg:flex-row justify-between items-center hover:bg-gray-50 cursor-pointer group border-t border-gray-100">
+                <div class="mb-2 lg:mb-0 text-center lg:text-left">
+                    <p class="font-medium text-gray-800 text-sm">Electric Kettle</p>
+                    <p class="text-xs text-gray-500 mt-1">From<br>USD 240</p>
+                </div>
+                <img src="./assets/Image/tech/image 33.png" class="w-16 h-16 object-contain group-hover:scale-110 transition-transform">
+            </div>
+        </div>
+    </div>
+</div>
+
+        <!-- Request Quote Section -->
+        <section class="relative rounded-xl overflow-hidden bg-blue-500 text-white">
+            <img src="./assets/Image/backgrounds/image 107.png" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-20" alt="Factory">
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 p-8 md:p-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">An easy way to send requests to all suppliers</h2>
+                    <p class="text-blue-100 text-lg">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.</p>
+                </div>
+                <div class="bg-white rounded-lg p-6 text-gray-800 shadow-xl">
+                    <h3 class="text-lg font-bold mb-4">Send quote to suppliers</h3>
+                    <form class="space-y-3" onsubmit="event.preventDefault(); alert('Quote request sent!');">
+                        <input type="text" placeholder="What item you need?" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-brand-blue outline-none focus:ring-2 focus:ring-blue-100 transition-all">
+                        <textarea placeholder="Type more details" rows="3" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-brand-blue outline-none focus:ring-2 focus:ring-blue-100 transition-all"></textarea>
+                        <div class="flex gap-3">
+                            <input type="number" placeholder="Quantity" class="w-1/2 border border-gray-300 rounded px-3 py-2 text-sm focus:border-brand-blue outline-none focus:ring-2 focus:ring-blue-100 transition-all">
+                            <select class="w-1/2 border border-gray-300 rounded px-3 py-2 text-sm focus:border-brand-blue outline-none bg-white focus:ring-2 focus:ring-blue-100 transition-all">
+                                <option>Pcs</option>
+                                <option>Kgs</option>
+                                <option>Boxes</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="bg-brand-blue text-white px-6 py-2 rounded-md text-sm font-medium hover:bg-blue-700 active:bg-blue-800 transition-colors shadow-md hover:shadow-lg">Send inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommended Items -->
+        <section>
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Recommended items</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <!-- Item 1 -->
+                <div class="bg-white p-3 rounded-lg border border-gray-100 card-hover cursor-pointer group">
+                    <div class="h-40 mb-3 flex items-center justify-center bg-gray-50 rounded overflow-hidden">
+                        <img src="./assets/Layout/alibaba/Image/cloth/Bitmap.png" class="h-full  object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-gray-900">$10.30</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-tight">T-shirts with multiple colors, for men</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="bg-white p-3 rounded-lg border border-gray-100 card-hover cursor-pointer group">
+                    <div class="h-40 mb-3 flex items-center justify-center bg-gray-50 rounded overflow-hidden">
+                        <img src="./assets/Layout/alibaba/Image/cloth/2 1.png" class="h-full  object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-gray-900">$10.30</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-tight">Jeans shorts for men blue color</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="bg-white p-3 rounded-lg border border-gray-100 card-hover cursor-pointer group">
+                    <div class="h-40 mb-3 flex items-center justify-center bg-gray-50 rounded overflow-hidden">
+                        <img src="./assets/Image/tech/image 86.png" class="h-full  object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-gray-900">$12.50</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-tight">Brown winter coat medium size</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="bg-white p-3 rounded-lg border border-gray-100 card-hover cursor-pointer group">
+                    <div class="h-40 mb-3 flex items-center justify-center bg-gray-50 rounded overflow-hidden">
+                        <img src="./assets/Layout/alibaba/Image/cloth/image 30.png "class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-gray-900">$34.00</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-tight">Jeans bag for travel for men</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 5 -->
+                <div class="bg-white p-3 rounded-lg border border-gray-100 card-hover cursor-pointer group">
+                    <div class="h-40 mb-3 flex items-center justify-center bg-gray-50 rounded overflow-hidden">
+                        <img src="./assets/Layout/alibaba/Image/cloth/image 24.png" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-gray-900">$99.00</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-tight">Leather wallet</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Item 6 -->
+                 <div class="bg-white p-3 rounded-lg border border-gray-100 card-hover cursor-pointer group">
+                    <div class="h-40 mb-3 flex items-center justify-center bg-gray-50 rounded overflow-hidden">
+                        <img src="./assets/Layout/alibaba/Image/cloth/image 26.png" class="h-full  object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-gray-900">$9.99</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-tight">Canon camera black, 100x zoom</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 7 -->
+                <div class="bg-white p-3 rounded-lg border border-gray-100 card-hover cursor-pointer group">
+                    <div class="h-40 mb-3 flex items-center justify-center bg-gray-50 rounded overflow-hidden">
+                        <img src="./assets/Layout/alibaba/Image/cloth/Bitmap (2).png" class="h-full  object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-gray-900">$8.99</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-tight">Headset for gaming with mic</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 8 -->
+                <div class="bg-white p-3 rounded-lg border border-gray-100 card-hover cursor-pointer group">
+                    <div class="h-40 mb-3 flex items-center justify-center bg-gray-50 rounded overflow-hidden">
+                        <img src="./assets/Layout/alibaba/Image/cloth/image 26.png" class="h-full  object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-gray-900">$10.30</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-tight">Smartwatch silver color modern</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 9 -->
+                <div class="bg-white p-3 rounded-lg border border-gray-100 card-hover cursor-pointer group">
+                    <div class="h-40 mb-3 flex items-center justify-center bg-gray-50 rounded overflow-hidden">
+                        <img src="./assets/Image/interior/3.png" class="h-full  object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-gray-900">$10.30</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-tight">Blue wallet for men leather</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 10 -->
+                <div class="bg-white p-3 rounded-lg border border-gray-100 card-hover cursor-pointer group">
+                    <div class="h-40 mb-3 flex items-center justify-center bg-gray-50 rounded overflow-hidden">
+                        <img src="./assets/Image/tech/image 85.png" class="h-full  object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-gray-900">$80.95</p>
+                            <p class="text-xs text-gray-500 mt-1 leading-tight">Jeans bag for travel for men</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Extra Services -->
+        <section>
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Our extra services</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group cursor-pointer hover:shadow-lg transition-shadow">
+                    <div class="h-32 overflow-hidden relative">
+                        <img src="./assets/Image/backgrounds/Mask group.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                    </div>
+                    <div class="p-4 relative">
+                        <div class="absolute -top-6 right-4 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-brand-blue border-4 border-white shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <h3 class="font-medium text-gray-800 mt-2 pr-8">Source from Industry Hubs</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group cursor-pointer hover:shadow-lg transition-shadow">
+                    <div class="h-32 overflow-hidden relative">
+                        <img src="./assets/Image/backgrounds/Mask group (1).png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                    </div>
+                    <div class="p-4 relative">
+                        <div class="absolute -top-6 right-4 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-brand-blue border-4 border-white shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-regular fa-square-check"></i>
+                        </div>
+                        <h3 class="font-medium text-gray-800 mt-2 pr-8">Customize Your Products</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group cursor-pointer hover:shadow-lg transition-shadow">
+                    <div class="h-32 overflow-hidden relative">
+                        <img src="./assets/Image/backgrounds/image 106.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                    </div>
+                    <div class="p-4 relative">
+                        <div class="absolute -top-6 right-4 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-brand-blue border-4 border-white shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </div>
+                        <h3 class="font-medium text-gray-800 mt-2 pr-8">Fast, reliable shipping by ocean or air</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden group cursor-pointer hover:shadow-lg transition-shadow">
+                    <div class="h-32 overflow-hidden relative">
+                        <img src="./assets/Image/backgrounds/image 107.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                    </div>
+                    <div class="p-4 relative">
+                        <div class="absolute -top-6 right-4 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-brand-blue border-4 border-white shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="font-medium text-gray-800 mt-2 pr-8">Product monitoring and inspection</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Suppliers by Region -->
+        <section>
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-gray-800">Suppliers by region</h2>
+                <a href="#" class="text-brand-blue text-sm hover:underline">View all regions</a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-4 gap-x-2">
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-white rounded transition-colors group">
+                    <span class="text-2xl group-hover:scale-110 transition-transform"><img src="./assets/Layout1/Image/flags/AE@2x.png" alt=""></span>
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">Arabic Emirates</p>
+                        <p class="text-xs text-gray-400">shopname.ae</p>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-white rounded transition-colors group">
+                    <span class="text-2xl group-hover:scale-110 transition-transform"><img src="./assets/Layout1/Image/flags/icon.png" alt="#"></span>
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">Australia</p>
+                        <p class="text-xs text-gray-400">shopname.ae</p>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-white rounded transition-colors group">
+                    <span class="text-2xl group-hover:scale-110 transition-transform"><img src="./assets/Layout1/Image/flags/US@2x.png" alt="United States"></span>
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">United States</p>
+                        <p class="text-xs text-gray-400">shopname.ae</p>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-white rounded transition-colors group">
+                    <span class="text-2xl group-hover:scale-110 transition-transform"><img src="./assets/Layout1/Image/flags/RU@2x.png" alt="Russia"></span>
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">Russia</p>
+                        <p class="text-xs text-gray-400">shopname.ru</p>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-white rounded transition-colors group">
+                    <span class="text-2xl group-hover:scale-110 transition-transform"><img src="./assets/Layout1/Image/flags/IT@2x.png" alt="Italy"></span>
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">Italy</p>
+                        <p class="text-xs text-gray-400">shopname.it</p>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-white rounded transition-colors group">
+                    <span class="text-2xl group-hover:scale-110 transition-transform"><img src="./assets/Layout1/Image/flags/DK@2x.png" alt= "Denmark"></span>
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">Denmark</p>
+                        <p class="text-xs text-gray-400">denmark.com.dk</p>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-white rounded transition-colors group">
+                    <span class="text-2xl group-hover:scale-110 transition-transform"> <img src="./assets/Layout1/Image/flags/FR@2x.png" alt ="France"> </span>
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">France</p>
+                        <p class="text-xs text-gray-400">shopname.com.fr</p>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-white rounded transition-colors group">
+                    <span class="text-2xl group-hover:scale-110 transition-transform"> <img src="./assets/Layout1/Image/flags/AE@2x.png" alt="Arabic Emirates" > </span>
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">Arabic Emirates</p>
+                        <p class="text-xs text-gray-400">shopname.ae</p>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-white rounded transition-colors group">
+                    <span class="text-2xl group-hover:scale-110 transition-transform"><img src="./assets/Layout1/Image/flags/CN@2x.png " alt ="china "></span>
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">China</p>
+                        <p class="text-xs text-gray-400">shopname.cn</p>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-white rounded transition-colors group">
+                    <span class="text-2xl group-hover:scale-110 transition-transform"><img src = "./assets/Layout1/Image/flags/GB@2x.png" alt ="UK" ></span>
+                    <div>
+                        <p class="text-sm font-medium text-gray-800">Great Britain</p>
+                        <p class="text-xs text-gray-400">shopname.co.uk</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="bg-gray-100 rounded-lg p-8 text-center">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Subscribe on our newsletter</h3>
+            <p class="text-gray-500 mb-6 text-sm">Get daily news on upcoming offers from many suppliers all over the world</p>
+            <form class="flex flex-col sm:flex-row justify-center gap-2 max-w-md mx-auto" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                <div class="relative flex-1">
+                    <i class="fa-regular fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="email" placeholder="Email" class="w-full pl-10 pr-4 py-2.5 rounded-md border border-gray-300 focus:border-brand-blue outline-none focus:ring-2 focus:ring-blue-100 transition-all">
+                </div>
+                <button type="submit" class="bg-brand-blue text-white px-6 py-2.5 rounded-md font-medium hover:bg-blue-700 active:bg-blue-800 transition-colors shadow-md">Subscribe</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-8 mb-12">
+                <div class="lg:col-span-2">
+                    <a href="#" class="flex items-center gap-2 mb-4 group">
+                        
+                      <a href="index.html"><img src="./assets/logo-colored.svg"></a>
+                    </a>
+                    <p class="text-gray-500 text-sm mb-6 max-w-xs">Best information about the company gies here but now lorem ipsum is</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center text-white hover:bg-brand-blue transition-colors hover:scale-110 transform"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center text-white hover:bg-brand-blue transition-colors hover:scale-110 transform"><i class="fa-brands fa-twitter text-xs"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center text-white hover:bg-brand-blue transition-colors hover:scale-110 transform"><i class="fa-brands fa-linkedin-in text-xs"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center text-white hover:bg-brand-blue transition-colors hover:scale-110 transform"><i class="fa-brands fa-instagram text-xs"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center text-white hover:bg-brand-blue transition-colors hover:scale-110 transform"><i class="fa-brands fa-youtube text-xs"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-4">About</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">Find store</a></li>
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">Categories</a></li>
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">Blogs</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-4">Partnership</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">Find store</a></li>
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">Categories</a></li>
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">Blogs</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-4">Information</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">Money Refund</a></li>
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">Shipping</a></li>
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">Contact us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-4">For users</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">Login</a></li>
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">Register</a></li>
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">Settings</a></li>
+                        <li><a href="#" class="hover:text-brand-blue transition-colors">My Orders</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-4">Get app</h4>
+                    <div class="space-y-2">
+                        <a href="#" class="block bg-black text-white rounded-md p-2 flex items-center gap-2 hover:opacity-80 transition-opacity active:scale-95 transform">
+                            <i class="fa-brands fa-apple text-2xl"></i>
+                            <div class="text-xs leading-tight">
+                                <span class="block text-[10px] opacity-80">Download on the</span>
+                                <span class="font-medium text-sm">App Store</span>
+                            </div>
+                        </a>
+                        <a href="#" class="block bg-black text-white rounded-md p-2 flex items-center gap-2 hover:opacity-80 transition-opacity active:scale-95 transform">
+                            <i class="fa-brands fa-google-play text-xl"></i>
+                            <div class="text-xs leading-tight">
+                                <span class="block text-[10px] opacity-80">GET IT ON</span>
+                                <span class="font-medium text-sm">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 " style="background-color: #eff2f4; ">
+                <p class="text-gray-400 text-sm">© 2023 Ecommerce.</p>
+                <div class="relative" id="footer-lang-container">
+                    <button id="footer-lang-btn" class="flex items-center gap-2 cursor-pointer hover:bg-gray-50 px-3 py-1 rounded transition-colors">
+                        <img src="https://flagcdn.com/w20/us.png" class="w-5 rounded-sm">
+                        <span class="text-sm text-gray-600">English</span>
+                        <i class="fa-solid fa-chevron-up text-xs text-gray-400" id="footer-lang-icon"></i>
+                    </button>
+                    <!-- Footer Language Dropdown -->
+                    <!-- <div id="footer-lang-menu" class="dropdown-menu absolute bottom-full right-0 mb-2 w-48 bg-white border border-gray-200 rounded-lg shadow-xl py-2 z-50">
+                        <a href="#" class="flex items-center gap-2 px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">
+                            <img src="https://flagcdn.com/w20/us.png" class="w-5 rounded-sm"> English
+                        </a>
+                        <a href="#" class="flex items-center gap-2 px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">
+                            <img src="https://flagcdn.com/w20/es.png" class="w-5 rounded-sm"> Español
+                        </a>
+                        <a href="#" class="flex items-center gap-2 px-4 py-2 hover:bg-gray-50 text-sm text-gray-700">
+                            <img src="https://flagcdn.com/w20/de.png" class="w-5 rounded-sm"> Deutsch
+                        </a>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Dropdown toggle functionality
+        function toggleDropdown(menuId, iconId = null) {
+            const menu = document.getElementById(menuId);
+            const icon = iconId ? document.getElementById(iconId) : null;
+            
+            // Close all other dropdowns first
+            document.querySelectorAll('.dropdown-menu').forEach(dropdown => {
+                if (dropdown.id !== menuId) {
+                    dropdown.classList.remove('active');
+                }
+            });
+            
+            // Toggle current dropdown
+            menu.classList.toggle('active');
+            
+            // Rotate icon if exists
+            if (icon) {
+                icon.style.transform = menu.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+        }
+
+        // Setup dropdowns
+        document.getElementById('help-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDropdown('help-menu', 'help-icon');
+        });
+
+        document.getElementById('lang-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDropdown('lang-menu', 'lang-icon');
+        });
+
+        document.getElementById('ship-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDropdown('ship-menu', 'ship-icon');
+        });
+
+        document.getElementById('search-category-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            // Find the dropdown inside this element
+            const dropdown = e.currentTarget.querySelector('.dropdown-menu');
+            if (dropdown) {
+                document.querySelectorAll('.dropdown-menu').forEach(d => {
+                    if (d !== dropdown) d.classList.remove('active');
+                });
+                dropdown.classList.toggle('active');
+            }
+        });
+
+        document.getElementById('footer-lang-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDropdown('footer-lang-menu', 'footer-lang-icon');
+        });
+
+        // Mega menu toggle
+        const megaMenuBtn = document.getElementById('all-categories-btn');
+        const megaMenu = document.getElementById('mega-menu');
+        
+        megaMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            megaMenu.classList.toggle('hidden');
+            // Close other dropdowns when opening mega menu
+            document.querySelectorAll('.dropdown-menu').forEach(d => d.classList.remove('active'));
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown-menu').forEach(dropdown => {
+                dropdown.classList.remove('active');
+            });
+            // Reset all icons
+            document.querySelectorAll('.fa-chevron-down').forEach(icon => {
+                icon.style.transform = 'rotate(0deg)';
+            });
+        });
+
+        // Prevent dropdown clicks from closing
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            menu.addEventListener('click', (e) => e.stopPropagation());
+        });
+
+        // Add click handlers to all buttons for feedback
+        document.querySelectorAll('button').forEach(btn => {
+            if (!btn.onclick && !btn.id) { // Skip buttons that already have handlers
+                btn.addEventListener('click', function(e) {
+                    // Add a brief scale animation
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 100);
+                });
+            }
+        });

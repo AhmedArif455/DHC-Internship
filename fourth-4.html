@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-Commerce Product Detail Page</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+   
+
+    <style>
+
+        /* =========================================
+
+           CSS VARIABLES & BASE STYLES
+
+           ========================================= */
+
+        :root {
+
+            --primary-blue: #0d6efd;
+
+            --secondary-blue: #e3f0ff;
+
+            --text-main: #1c1c1c;
+
+            --text-muted: #8b96a5;
+
+            --text-gray: #505050;
+
+            --border-color: #e3e8ee;
+
+            --bg-main: #f7fafc;
+
+            --bg-card: #ffffff;
+
+            --star-color: #ff9017;
+
+            --success: #00b517;
+
+            --price-bg: #fff0e5;
+
+            --danger: #fa3434;
+
+        }
+
+
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.5; font-size: 15px; }
+
+        a { text-decoration: none; color: inherit; }
+
+        ul { list-style: none; }
+
+       
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+
+        .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; }
+
+
+
+        /* =========================================
+
+           TOP NAVIGATION & HEADER
+
+           ========================================= */
+
+        .top-navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-color); background: #fff; font-size: 14px; }
+
+        .nav-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; font-weight: 500;}
+
+        .nav-links i { margin-right: 6px; font-size: 16px; }
+
+        .nav-actions { display: flex; gap: 24px; font-weight: 500; }
+
+        .nav-actions span { cursor: pointer; display: flex; align-items: center; gap: 6px; }
+
+
+
+        .main-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; background: #fff; gap: 20px; flex-wrap: wrap; }
+
+        .brand-logo { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 700; color: var(--primary-blue); }
+
+        .brand-icon { background: var(--primary-blue); color: white; padding: 6px 10px; border-radius: 6px; font-size: 20px; }
+
+       
+
+        .search-wrapper { flex: 1; max-width: 660px; display: flex; border: 2px solid var(--primary-blue); border-radius: 6px; overflow: hidden; height: 42px; }
+
+        .search-wrapper input { flex: 1; border: none; padding: 0 15px; outline: none; font-size: 15px; }
+
+        .search-wrapper select { border: none; border-left: 1px solid var(--border-color); padding: 0 15px; outline: none; background: #fff; color: var(--text-main); font-size: 15px; cursor: pointer; }
+
+        .search-wrapper button { background: var(--primary-blue); color: white; border: none; padding: 0 25px; font-weight: 500; font-size: 15px; cursor: pointer; }
+
+
+
+        .header-actions { display: flex; gap: 20px; }
+
+        .action-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--text-muted); font-size: 12px; cursor: pointer; }
+
+        .action-item i { font-size: 20px; }
+
+
+
+        /* =========================================
+
+           BREADCRUMBS
+
+           ========================================= */
+
+        .breadcrumbs { padding: 16px 0; font-size: 15px; color: var(--text-muted); display: flex; gap: 10px; align-items: center; overflow-x: auto; white-space: nowrap; }
+
+        .breadcrumbs i { font-size: 10px; margin-top: 2px; }
+
+
+
+        /* =========================================
+
+           MAIN PRODUCT BLOCK (Top Section)
+
+           ========================================= */
+
+        .product-hero { display: flex; gap: 20px; padding: 20px; margin-bottom: 20px; align-items: stretch; flex-wrap: wrap; }
+
+       
+
+        /* 1. Gallery Column */
+
+        .product-gallery { width: 340px; display: flex; flex-direction: column; gap: 15px; flex-shrink: 0; }
+
+        .main-img-box { border: 1px solid var(--border-color); border-radius: 6px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 20px; }
+
+        .main-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .thumbnail-strip { display: flex; gap: 10px; overflow-x: auto; }
+
+        .thumb { width: 56px; height: 56px; border: 1px solid var(--border-color); border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; padding: 4px; }
+
+        .thumb.active { border-color: var(--text-main); }
+
+        .thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+
+
+        /* 2. Product Info Column */
+
+        .product-info { flex: 1; min-width: 300px; }
+
+        .stock-badge { color: var(--success); font-size: 14px; margin-bottom: 8px; font-weight: 500; }
+
+        .product-title { font-size: 20px; font-weight: 600; color: var(--text-main); margin-bottom: 12px; line-height: 1.4; }
+
+       
+
+        .product-meta { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-muted); margin-bottom: 15px; flex-wrap: wrap; }
+
+        .stars { color: var(--star-color); font-size: 13px; }
+
+        .rating-score { color: var(--star-color); font-weight: 600; }
+
+        .meta-dot { font-size: 10px; color: var(--border-color); }
+
+       
+
+        .pricing-box { display: flex; background-color: var(--price-bg); padding: 15px; border-radius: 0; margin-bottom: 20px; }
+
+        .price-tier { flex: 1; border-right: 1px solid rgba(0,0,0,0.08); padding-left: 15px; }
+
+        .price-tier:first-child { padding-left: 0; }
+
+        .price-tier:last-child { border-right: none; }
+
+        .tier-amount { font-size: 18px; font-weight: 700; color: var(--text-main); }
+
+        .tier-amount.highlight { color: var(--danger); }
+
+        .tier-qty { font-size: 13px; color: var(--text-gray); margin-top: 2px; }
+
+
+
+        .specs-table { width: 100%; border-bottom: 1px solid var(--border-color); }
+
+        .spec-row { display: flex; border-top: 1px solid var(--border-color); padding: 12px 0; }
+
+        .spec-key { width: 140px; color: var(--text-muted); }
+
+        .spec-val { flex: 1; color: var(--text-gray); }
+
+
+
+        /* 3. Supplier Column */
+
+        .supplier-card { width: 280px; flex-shrink: 0; border: 1px solid var(--border-color); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+
+        .supplier-header { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px; margin-bottom: 16px; }
+
+        .supplier-avatar { width: 48px; height: 48px; background-color: #c1f0e4; color: #43c6b1; font-size: 22px; font-weight: 600; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+
+        .supplier-name { font-size: 15px; color: var(--text-main); line-height: 1.3; }
+
+       
+
+        .supplier-details { list-style: none; font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+
+        .supplier-details li { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+
+        .supplier-details img { width: 18px; border-radius: 2px; }
+
+        .supplier-details i { font-size: 16px; width: 18px; text-align: center; }
+
+
+
+        .btn-solid { background: var(--primary-blue); color: white; border: none; padding: 10px; border-radius: 6px; font-weight: 500; font-size: 15px; cursor: pointer; margin-bottom: 10px; text-align: center; width: 100%; }
+
+        .btn-outline { background: white; color: var(--primary-blue); border: 1px solid var(--border-color); padding: 10px; border-radius: 6px; font-weight: 500; font-size: 15px; cursor: pointer; text-align: center; width: 100%; }
+
+        .save-later { text-align: center; color: var(--primary-blue); font-weight: 500; font-size: 15px; margin-top: 15px; cursor: pointer; }
+
+
+
+        /* =========================================
+
+           DETAILS & ASIDE SECTION
+
+           ========================================= */
+
+        .content-split { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; }
+
+       
+
+        /* Left: Detailed Description */
+
+        .detail-block { flex: 1; padding: 24px; min-width: 300px; }
+
+        .detail-text { color: var(--text-gray); font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
+
+       
+
+        .data-table-wrapper { overflow-x: auto; margin-bottom: 24px; }
+
+        .data-table { width: 60%; min-width: 400px; border-collapse: collapse; }
+
+        .data-table td { border: 1px solid var(--border-color); padding: 10px 16px; font-size: 14px; }
+
+        .data-table td:first-child { background-color: var(--bg-main); color: var(--text-gray); width: 140px; }
+
+        .data-table td:last-child { color: var(--text-main); }
+
+
+
+        .feature-ticks { list-style: none; }
+
+        .feature-ticks li { color: var(--text-gray); font-size: 15px; margin-bottom: 12px; display: flex; gap: 10px; align-items: center; }
+
+        .feature-ticks i { color: var(--text-muted); font-size: 14px; }
+
+
+
+        /* Right: "You May Like" */
+
+        .aside-block { width: 280px; padding: 20px; flex-shrink: 0; }
+
+        .aside-block h3 { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--text-main); }
+
+        .aside-list { display: flex; flex-direction: column; gap: 16px; }
+
+        .aside-item { display: flex; gap: 12px; align-items: center; }
+
+        .aside-item-img { width: 72px; height: 72px; border: 1px solid var(--border-color); border-radius: 6px; padding: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+        .aside-item-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .aside-item-info h4 { font-size: 14px; font-weight: 400; color: var(--text-main); margin-bottom: 4px; line-height: 1.3; }
+
+        .aside-item-info span { font-size: 14px; color: var(--text-muted); }
+
+
+
+        /* =========================================
+
+           RELATED PRODUCTS GRID
+
+           ========================================= */
+
+        .related-block { padding: 20px; margin-bottom: 20px; }
+
+        .related-block h3 { font-size: 18px; font-weight: 600; margin-bottom: 20px; color: var(--text-main); }
+
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+
+        .related-card-img { background-color: #f2f4f7; border-radius: 6px; height: 160px; display: flex; align-items: center; justify-content: center; padding: 20px; margin-bottom: 12px; }
+
+        .related-card-img img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+
+        .related-card h4 { font-size: 15px; font-weight: 400; color: var(--text-gray); line-height: 1.3; margin-bottom: 4px; }
+
+        .related-card span { font-size: 15px; color: var(--text-muted); }
+
+
+
+        /* =========================================
+
+           PROMO BANNER
+
+           ========================================= */
+
+        .promo-banner { background-color: var(--primary-blue); border-radius: 6px; padding: 30px 40px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; position: relative; overflow: hidden; flex-wrap: wrap; gap: 20px; }
+
+        .promo-banner::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 35%; background-color: #005ce6; transform: skewX(-20deg); transform-origin: top; z-index: 1; }
+
+        .promo-text { position: relative; z-index: 2; color: white; }
+
+        .promo-text h2 { font-size: 24px; font-weight: 600; margin-bottom: 6px; }
+
+        .promo-text p { font-size: 16px; color: rgba(255,255,255,0.8); }
+
+        .promo-btn { position: relative; z-index: 2; background-color: var(--star-color); color: white; padding: 10px 24px; border-radius: 6px; font-size: 16px; font-weight: 500; border: none; cursor: pointer; }
+
+
+
+        /* =========================================
+
+           FOOTER
+
+           ========================================= */
+
+        .main-footer { background: #fff; border-top: 1px solid var(--border-color); padding-top: 40px; }
+
+        .footer-grid { display: grid; grid-template-columns: 2fr repeat(6, 1fr); gap: 30px; margin-bottom: 40px;  }
+
+        .footer-brand p { font-size: 15px; color: var(--text-gray); margin: 16px 0; line-height: 1.5; padding-right: 20px; }
+
+        .social-row { display: flex; gap: 10px; }
+
+        .social-row i { width: 32px; height: 32px; background-color: #bdc4cd; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; }
+
+       
+
+        .footer-col h4 { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--text-main); }
+
+        .footer-col ul { list-style: none; }
+
+        .footer-col ul li { margin-bottom: 12px; }
+
+        .footer-col ul li a { color: var(--text-muted); font-size: 15px; }
+
+        .app-badges img { height: 38px; margin-bottom: 10px; border-radius: 4px; cursor: pointer; display: block; }
+
+
+
+        .footer-bottom { background-color: #eff2f4; border-top: 1px solid var(--border-color); padding: 20px 0; }
+
+        .footer-bottom-inner { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: var(--text-gray); }
+
+
+
+        /* =========================================
+
+           RESPONSIVE DESIGN (Media Queries)
+
+           ========================================= */
+
+        @media (max-width: 1024px) {
+
+            .product-hero { flex-direction: column; }
+
+            .product-gallery { width: 100%; max-width: 500px; margin: 0 auto; }
+
+            .supplier-card { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+
+            .supplier-header { border-bottom: none; margin-bottom: 0; padding-bottom: 0; flex: 1; min-width: 200px; }
+
+            .supplier-details { margin-bottom: 0; flex: 1; min-width: 200px; }
+
+            .supplier-card > div:last-child, .btn-solid, .btn-outline { flex: 1; min-width: 200px; }
+
+            .save-later { margin-top: 0; }
+
+
+
+            .content-split { flex-direction: column; }
+
+            .aside-block { width: 100%; }
+
+            .aside-list { flex-direction: row; overflow-x: auto; padding-bottom: 10px; }
+
+            .aside-item { min-width: 250px; }
+
+           
+
+            .footer-grid { grid-template-columns: repeat(3, 1fr); }
+
+            .footer-brand { grid-column: 1 / -1; }
+
+            .search-wrapper select { display: none; }
+
+        }
+
+
+
+        @media (max-width: 768px) {
+
+            .nav-links, .nav-actions { justify-content: center; width: 100%; margin-bottom: 10px; }
+
+            .main-header { flex-direction: column; text-align: center; }
+
+            .brand-logo { justify-content: center; width: 100%; }
+
+            .search-wrapper { order: 3; width: 100%; max-width: 100%; }
+
+            .header-actions { order: 2; width: 100%; justify-content: space-around; }
+
+
+
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+
+            .promo-banner::after { display: none; }
+
+            .promo-banner { text-align: center; justify-content: center; }
+
+           
+
+            .pricing-box { flex-direction: column; padding: 10px; }
+
+            .price-tier { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.08); padding-left: 0; padding-bottom: 10px; margin-bottom: 10px; text-align: center; }
+
+            .price-tier:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        }
+
+
+
+        @media (max-width: 480px) {
+
+            .related-grid { grid-template-columns: repeat(2, 1fr); }
+
+            .footer-grid { grid-template-columns: 1fr; }
+
+            .supplier-card { flex-direction: column; align-items: stretch; }
+
+            .header-actions span { display: none; } /* Hide text under icons on mobile */
+
+            .data-table { width: 100%; min-width: 100%; }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+   
+
+
+
+    <div style="background-color: #fff; border-bottom: 1px solid var(--border-color);">
+
+        <header class="container main-header">
+
+           <div class="brand-logo">
+
+                <a href="Index.html"><img src="./assets/logo-colored.svg" alt="Logo"></a>
+
+            </div>
+
+           
+
+            <div class="search-wrapper">
+
+                <input type="text" placeholder="Search">
+
+                <select>
+
+                    <option>All category</option>
+
+                </select>
+
+                <button>Search</button>
+
+            </div>
+
+
+
+            <div class="header-actions">
+
+                <div class="action-item">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <span>Profile</span>
+
+                </div>
+
+                <div class="action-item">
+
+                    <i class="fa-solid fa-comment-dots"></i>
+
+                    <span>Message</span>
+
+                </div>
+
+                <div class="action-item">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    <span>Orders</span>
+
+                </div>
+
+                <div class="action-item">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <span>My cart</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+    </div>
+
+<div style="background-color: #fff; border-bottom: 1px solid var(--border-color);">
+
+        <nav class="container top-navbar">
+
+            <div class="nav-links">
+
+                <a href="#"><i class="fa-solid fa-bars"></i> All category</a>
+
+                <a href="#">Hot offers</a>
+
+                <a href="#">Gift boxes</a>
+
+                <a href="#">Projects</a>
+
+                <a href="#">Menu item</a>
+
+                <a href="#">Help <i class="fa-solid fa-chevron-down" style="font-size:12px; margin-left:4px; margin-right:0;"></i></a>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <span>English, USD <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i></span>
+
+                <span>Ship to <img src="https://upload.wikimedia.org/wikipedia/en/b/ba/Flag_of_Germany.svg" alt="DE" style="height:14px; margin-left:4px; border-radius:2px;"> <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i></span>
+
+            </div>
+
+        </nav>
+
+    </div>
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+
+            <a href="#">Home</a> <i class="fa-solid fa-chevron-right"></i>
+
+            <a href="#">Clothings</a> <i class="fa-solid fa-chevron-right"></i>
+
+            <a href="#">Men's wear</a> <i class="fa-solid fa-chevron-right"></i>
+
+            <span>Summer clothing</span>
+
+        </div>
+
+
+
+        <section class="card product-hero">
+
+            <div class="product-gallery">
+
+                <div class="main-img-box">
+
+                    <img src="./assets/Image/interior/ce60bd07ba64362f07075659795d0e6c24963920.jpg" alt="Grey Polo Shirt">
+
+                </div>
+
+                <div class="thumbnail-strip">
+
+                    <div class="thumb active"><img src="./assets/Image/interior/ce60bd07ba64362f07075659795d0e6c24963920.jpg" alt="Thumb"></div>
+
+                    <div class="thumb"><img src="./assets/Image/interior/361ff6150b669765823c4c4c5af81ab06e2a1158.jpg" alt="Thumb"></div>
+
+                    <div class="thumb"><img src="./assets/Image/interior/6a90c22a9f3dac9e0b97dd076154a67e0ea941a5.jpg" alt="Thumb"></div>
+
+                    <div class="thumb"><img src="./assets/Image/interior/06b8fd3662c57b197df41225b5846b233d3a1058.jpg" alt="Thumb"></div>
+
+                    <div class="thumb"><img src="./assets/Image/interior/image 40.png" alt="Thumb"></div>
+
+                    <div class="thumb"><img src="./assets/Image/interior/ce60bd07ba64362f07075659795d0e6c24963920.jpg" alt="Thumb"></div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="product-info">
+
+                <div class="stock-badge"><i class="fa-solid fa-check"></i> In stock</div>
+
+                <h1 class="product-title">Mens Long Sleeve T-shirt Cotton Base<br>Layer Slim Muscle</h1>
+
+               
+
+                <div class="product-meta">
+
+                    <span class="stars">
+
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+
+                    </span>
+
+                    <span class="rating-score">9.3</span>
+
+                    <span class="meta-dot"><i class="fa-solid fa-circle"></i></span>
+
+                    <span><i class="fa-regular fa-comment-dots" style="color:#8b96a5; margin-right:4px;"></i> 32 reviews</span>
+
+                    <span class="meta-dot"><i class="fa-solid fa-circle"></i></span>
+
+                    <span><i class="fa-solid fa-basket-shopping" style="color:#8b96a5; margin-right:4px;"></i> 154 sold</span>
+
+                </div>
+
+
+
+                <div class="pricing-box">
+
+                    <div class="price-tier">
+
+                        <div class="tier-amount highlight">$98.00</div>
+
+                        <div class="tier-qty">50-100 pcs</div>
+
+                    </div>
+
+                    <div class="price-tier">
+
+                        <div class="tier-amount">$90.00</div>
+
+                        <div class="tier-qty">100-700 pcs</div>
+
+                    </div>
+
+                    <div class="price-tier">
+
+                        <div class="tier-amount">$78.00</div>
+
+                        <div class="tier-qty">700+ pcs</div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="specs-table">
+
+                    <div class="spec-row">
+
+                        <div class="spec-key">Price:</div>
+
+                        <div class="spec-val">Negotiable</div>
+
+                    </div>
+
+                    <div class="spec-row">
+
+                        <div class="spec-key">Type:</div>
+
+                        <div class="spec-val">Classic shoes</div>
+
+                    </div>
+
+                    <div class="spec-row">
+
+                        <div class="spec-key">Material:</div>
+
+                        <div class="spec-val">Plastic material</div>
+
+                    </div>
+
+                    <div class="spec-row">
+
+                        <div class="spec-key">Design:</div>
+
+                        <div class="spec-val">Modern nice</div>
+
+                    </div>
+
+                    <div class="spec-row">
+
+                        <div class="spec-key">Customization:</div>
+
+                        <div class="spec-val">Customized logo and<br>design custom packages</div>
+
+                    </div>
+
+                    <div class="spec-row">
+
+                        <div class="spec-key">Protection:</div>
+
+                        <div class="spec-val">Refund Policy</div>
+
+                    </div>
+
+                    <div class="spec-row" style="border-bottom:none;">
+
+                        <div class="spec-key">Warranty:</div>
+
+                        <div class="spec-val">2 years full warranty</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="supplier-card">
+
+                <div class="supplier-header">
+
+                    <div class="supplier-avatar">R</div>
+
+                    <div class="supplier-name">Supplier<br>Guanjoi Trading LLC</div>
+
+                </div>
+
+               
+
+                <ul class="supplier-details">
+
+                    <li><img src="https://upload.wikimedia.org/wikipedia/en/b/ba/Flag_of_Germany.svg" alt="DE"> Germany, Berlin</li>
+
+                    <li><i class="fa-solid fa-shield-halved"></i> Verified Seller</li>
+
+                    <li><i class="fa-solid fa-globe"></i> Worldwide shipping</li>
+
+                </ul>
+
+
+
+                <div>
+
+                    <button class="btn-solid">Send inquiry</button>
+
+                    <button class="btn-outline">Seller's profile</button>
+
+                </div>
+
+               
+
+                <div class="save-later">
+
+                    <i class="fa-regular fa-heart"></i> Save for later
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="content-split">
+
+           
+
+            <div class="card detail-block">
+
+                <p class="detail-text">
+
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.  Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,<br>Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+
+                </p>
+
+
+
+                <div class="data-table-wrapper">
+
+                    <table class="data-table">
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>Model</td>
+
+                                <td>#8786867</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Style</td>
+
+                                <td>Classic style</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Certificate</td>
+
+                                <td>ISO-898921212</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Size</td>
+
+                                <td>34mm x 450mm x 19mm</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Memory</td>
+
+                                <td>36GB RAM</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+
+                <ul class="feature-ticks">
+
+                    <li><i class="fa-solid fa-check"></i> Some great feature name here</li>
+
+                    <li><i class="fa-solid fa-check"></i> Lorem ipsum dolor sit amet, consectetur</li>
+
+                    <li><i class="fa-solid fa-check"></i> Duis aute irure dolor in reprehenderit</li>
+
+                    <li><i class="fa-solid fa-check"></i> Some great feature name here</li>
+
+                </ul>
+
+            </div>
+
+
+
+            <aside class="card aside-block">
+
+                <h3>You may like</h3>
+
+                <div class="aside-list">
+
+                   
+
+                    <div class="aside-item">
+
+                        <div class="aside-item-img">
+
+                            <img src="./assets/Layout/alibaba/Image/cloth/image 30.png" alt="Item">
+
+                        </div>
+
+                        <div class="aside-item-info">
+
+                            <h4>Men Blazers Sets Elegant Formal</h4>
+
+                            <span>$7.00 - $99.50</span>
+
+                        </div>
+
+                    </div>
+
+                   
+
+                    <div class="aside-item">
+
+                        <div class="aside-item-img">
+
+                            <img src="./assets/Layout/alibaba/Image/cloth/Bitmap.png" alt="Item">
+
+                        </div>
+
+                        <div class="aside-item-info">
+
+                            <h4>Men Shirt Sleeve Polo Contrast</h4>
+
+                            <span>$7.00 - $99.50</span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="aside-item">
+
+                        <div class="aside-item-img">
+
+                            <img src="./assets/Layout/alibaba/Image/cloth/2 1.png" alt="Item">
+
+                        </div>
+
+                        <div class="aside-item-info">
+
+                            <h4>Apple Watch Series Space Gray</h4>
+
+                            <span>$7.00 - $99.50</span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="aside-item">
+
+                        <div class="aside-item-img">
+
+                            <img src="./assets/Layout/alibaba/Image/cloth/Bitmap (2).png" alt="Item">
+
+                        </div>
+
+                        <div class="aside-item-info">
+
+                            <h4>Basketball Crew Socks Long Stuff</h4>
+
+                            <span>$7.00 - $99.50</span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="aside-item">
+
+                        <div class="aside-item-img">
+
+                            <img src="./assets/Layout/alibaba/Image/cloth/image 26.png" alt="Item">
+
+                        </div>
+
+                        <div class="aside-item-info">
+
+                            <h4>New Summer Men's castrol T-Shirts</h4>
+
+                            <span>$7.00 - $99.50</span>
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+            </aside>
+
+
+
+        </section>
+
+
+
+        <section class="card related-block">
+
+            <h3>Related products</h3>
+
+            <div class="related-grid">
+
+               
+
+                <div class="related-card">
+
+                    <div class="related-card-img"><img src="./assets/Layout/alibaba/Image/cloth/image 24.png" alt="Product"></div>
+
+                    <h4>Xiaomi Redmi 8 Original</h4>
+
+                    <span>$32.00-$40.00</span>
+
+                </div>
+
+                <div class="related-card">
+
+                    <div class="related-card-img"><img src="./assets/Image/tech/8.png" alt="Product"></div>
+
+                    <h4>Xiaomi Redmi 8 Original</h4>
+
+                    <span>$32.00-$40.00</span>
+
+                </div>
+
+                <div class="related-card">
+
+                    <div class="related-card-img"><img src="./assets/Image/tech/image 86.png" alt="Product"></div>
+
+                    <h4>Xiaomi Redmi 8 Original</h4>
+
+                    <span>$32.00-$40.00</span>
+
+                </div>
+
+                <div class="related-card">
+
+                    <div class="related-card-img"><img src="./assets/Layout/alibaba/Image/cloth/Bitmap (2).png" alt="Product"></div>
+
+                    <h4>Xiaomi Redmi 8 Original</h4>
+
+                    <span>$32.00-$40.00</span>
+
+                </div>
+
+                <div class="related-card">
+
+                    <div class="related-card-img"><img src="./assets/Image/tech/image 85.png" alt="Product"></div>
+
+                    <h4>Xiaomi Redmi 8 Original</h4>
+
+                    <span>$32.00-$40.00</span>
+
+                </div>
+
+                <div class="related-card">
+
+                    <div class="related-card-img"><img src="./assets/Image/interior/7.png" alt="Product"></div>
+
+                    <h4>Xiaomi Redmi 8 Original</h4>
+
+                    <span>$32.00-$40.00</span>
+
+                </div>
+
+
+
+            </div>
+
+        </section>
+
+
+
+        <section class="promo-banner">
+
+            <div class="promo-text">
+
+                <h2>Super discount on more than 100 USD</h2>
+
+                <p>Have you ever finally just write dummy info</p>
+
+            </div>
+
+            <button class="promo-btn">Shop now</button>
+
+        </section>
+
+
+
+    </main>
+
+
+
+    <footer class="main-footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+
+                <div class="brand-logo" style="font-size: 22px;">
+
+                    <div class="" style="font-size: 16px; padding: 5px 8px;"><a href="index.html"><img src="./assets/logo-colored.svg" > </div>
+
+
+                </div>
+
+                <p>Best information about the company gies here but now lorem ipsum is</p>
+
+                <div class="social-row">
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                    <i class="fa-brands fa-twitter"></i>
+
+                    <i class="fa-brands fa-linkedin-in"></i>
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <i class="fa-brands fa-youtube"></i>
+
+                </div>
+
+            </div>
+
+           
+
+            <div class="footer-col">
+
+                <h4>About</h4>
+
+                <ul>
+
+                    <li><a href="#">About Us</a></li>
+
+                    <li><a href="#">Find store</a></li>
+
+                    <li><a href="#">Categories</a></li>
+
+                    <li><a href="#">Blogs</a></li>
+
+                </ul>
+
+            </div>
+
+           
+
+            <div class="footer-col">
+
+                <h4>Partnership</h4>
+
+                <ul>
+
+                    <li><a href="#">About Us</a></li>
+
+                    <li><a href="#">Find store</a></li>
+
+                    <li><a href="#">Categories</a></li>
+
+                    <li><a href="#">Blogs</a></li>
+
+                </ul>
+
+            </div>
+
+           
+
+            <div class="footer-col">
+
+                <h4>Information</h4>
+
+                <ul>
+
+                    <li><a href="#">Help Center</a></li>
+
+                    <li><a href="#">Money Refund</a></li>
+
+                    <li><a href="#">Shipping</a></li>
+
+                    <li><a href="#">Contact us</a></li>
+
+                </ul>
+
+            </div>
+
+           
+
+            <div class="footer-col">
+
+                <h4>For users</h4>
+
+                <ul>
+
+                    <li><a href="#">Login</a></li>
+
+                    <li><a href="#">Register</a></li>
+
+                    <li><a href="#">Settings</a></li>
+
+                    <li><a href="#">My Orders</a></li>
+
+                </ul>
+
+            </div>
+
+           
+
+            <div class="footer-col">
+
+                <h4>Get app</h4>
+
+                <div class="app-badges">
+
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store">
+
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play">
+
+                </div>
+
+            </div>
+
+        </div>
+
+       
+
+        <div class="footer-bottom">
+
+            <div class="container footer-bottom-inner">
+
+                <div>© 2023 Ecommerce.</div>
+
+                <div style="cursor:pointer;">
+
+                    <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="US" style="height:12px; border-radius:1px; margin-right:4px;">
+
+                    English <i class="fa-solid fa-chevron-up" style="font-size:10px; margin-left:4px;"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+</body>
+</html>

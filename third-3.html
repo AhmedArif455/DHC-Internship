@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Grid Layout</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Base Styles & Variables --- */
+        :root {
+            --primary-blue: #0d6efd;
+            --text-main: #1c1c1c;
+            --text-muted: #8b96a5;
+            --border-color: #e3e8ee;
+            --bg-gray: #f7fafc;
+            --star-color: #ff9017;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-gray); color: var(--text-main); line-height: 1.5; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .container-1 { max-width: 1180px; margin: 0 auto; padding: 0 15px; }
+ 
+.container {  margin: 0 auto; padding: 0 15px; }
+        /* --- Top Navbar --- */
+        .top-navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-color); background: #fff; font-size: 14px; }
+        .nav-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; font-weight: 500;}
+        .nav-links i { margin-right: 6px; font-size: 16px; }
+        .nav-actions { display: flex; gap: 24px; font-weight: 500; }
+        .nav-actions span { cursor: pointer; display: flex; align-items: center; gap: 6px; }
+
+        .main-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; background: #fff; gap: 20px; flex-wrap: wrap; }
+        .brand-logo { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 700; color: var(--primary-blue); }
+        .brand-icon { background: var(--primary-blue); color: white; padding: 6px 10px; border-radius: 6px; font-size: 20px; }
+        
+        .search-wrapper { flex: 1; max-width: 660px; display: flex; border: 2px solid var(--primary-blue); border-radius: 6px; overflow: hidden; height: 42px; }
+        .search-wrapper input { flex: 1; border: none; padding: 0 15px; outline: none; font-size: 15px; }
+        .search-wrapper select { border: none; border-left: 1px solid var(--border-color); padding: 0 15px; outline: none; background: #fff; color: var(--text-main); font-size: 15px; cursor: pointer; }
+        .search-wrapper button { background: var(--primary-blue); color: white; border: none; padding: 0 25px; font-weight: 500; font-size: 15px; cursor: pointer; }
+
+         .header-actions { display: flex; gap: 20px; }
+        .action-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--text-muted); font-size: 12px; cursor: pointer; }
+        .action-item i { font-size: 20px; }
+
+        /* --- Breadcrumb --- */
+        .breadcrumbs { padding: 16px 0; font-size: 15px; color: var(--text-muted); display: flex; gap: 10px; align-items: center; overflow-x: auto; white-space: nowrap; }
+        .breadcrumbs i { font-size: 10px; margin-top: 2px; }
+
+        /* --- Main Layout Grid --- */
+        .main-content { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 40px; }
+
+        /* --- Sidebar --- */
+        .sidebar { width: 250px; flex-shrink: 0; }
+        .filter-group { border-top: 1px solid var(--border-color); padding: 15px 0; }
+        .filter-group:first-child { border-top: none; }
+        .filter-title { font-weight: 600; margin-bottom: 15px; display: flex; justify-content: space-between; cursor: pointer; font-size: 15px; }
+        
+        .filter-list li { margin-bottom: 10px; font-size: 14px; color: #505050; }
+        .see-all { color: var(--primary-blue); font-size: 14px; cursor: pointer; margin-top: 10px; display: block; }
+        
+        .checkbox-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 14px; cursor: pointer; color: #1c1c1c; }
+        input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary-blue); cursor: pointer; border-radius: 4px; border: 1px solid #ced4da; }
+
+        /* --- Content Area & Toolbar --- */
+        .content-area { flex: 1; display: flex; flex-direction: column; }
+        
+        .content-toolbar { background: #fff; border: 1px solid var(--border-color); border-radius: 6px; padding: 10px 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .items-count { font-size: 15px; color: #1c1c1c; }
+        .toolbar-actions { display: flex; align-items: center; gap: 15px; }
+        
+        .verified-box { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+        .sort-select { padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 4px; outline: none; background: #fff; cursor: pointer; font-size: 14px; }
+        
+        .view-toggles { display: flex; border: 1px solid var(--border-color); border-radius: 4px; overflow: hidden; }
+        .view-toggles button { background: #fff; border: none; padding: 8px 12px; cursor: pointer; color: #1c1c1c; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+        .view-toggles button.active { background: #eff2f4; border-right: 1px solid var(--border-color); }
+
+        /* --- Product Grid --- */
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        
+        .grid-card { background: #fff; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 0.2s; }
+        .grid-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        
+        .card-img-wrap { padding: 25px; text-align: center; border-bottom: 1px solid var(--border-color); background: #fff; display: flex; justify-content: center; align-items: center; height: 230px; }
+        .card-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        
+        .card-body { padding: 15px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        
+        .price-row { display: flex; justify-content: space-between; align-items: center; }
+        .prices { display: flex; align-items: center; gap: 8px; }
+        .price-current { font-size: 18px; font-weight: 700; color: var(--text-main); }
+        .price-old { font-size: 14px; color: var(--text-muted); text-decoration: line-through; }
+        
+        .btn-heart { background: #fff; border: 1px solid var(--border-color); border-radius: 4px; width: 34px; height: 34px; color: var(--primary-blue); cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 16px; transition: all 0.2s; }
+        .btn-heart:hover, .btn-heart.active { background: var(--primary-blue); color: #fff; }
+        
+        .rating-row { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+        .stars { color: var(--star-color); }
+        .stars .fa-star.empty { color: #d1d5db; }
+        .score { color: var(--star-color); font-weight: 500; }
+        
+        .title-row { font-size: 15px; color: #505050; line-height: 1.5; }
+
+        /* --- Newsletter --- */
+        .newsletter { background: #eff2f4; padding: 40px 0; text-align: center; }
+        .newsletter h3 { font-size: 20px; margin-bottom: 5px; font-weight: 600; }
+        .newsletter p { color: #606060; margin-bottom: 20px; font-size: 15px; }
+        .subscribe-form { display: flex; justify-content: center; max-width: 400px; margin: 0 auto; gap: 10px; }
+        .input-wrapper { display: flex; align-items: center; background: #fff; border: 1px solid var(--border-color); border-radius: 4px; padding: 0 10px; flex: 1; }
+        .input-wrapper input { border: none; outline: none; padding: 10px; width: 100%; }
+        .subscribe-form button { background: var(--primary-blue); color: white; border: none; padding: 0 20px; border-radius: 4px; cursor: pointer; font-weight: 500; }
+
+        /* --- Footer --- */
+        .main-footer { background: #fff; border-top: 1px solid var(--border-color); padding-top: 40px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr repeat(5, 1fr); gap: 30px; margin-bottom: 40px; height: 190px;  padding-top: 10px;}
+        .footer-brand p { font-size: 15px; color: var(--text-gray); margin: 16px 0; line-height: 1.5; padding-right: 20px; }
+        .social-row { display: flex; gap: 10px; }
+        .social-row i { width: 32px; height: 32px; background-color: #bdc4cd; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; }
+        
+        .footer-col h4 { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--text-main); }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: var(--text-muted); font-size: 15px; }
+        .app-badges img { height: 38px; margin-bottom: 10px; border-radius: 4px; cursor: pointer; display: block; }
+
+        .footer-bottom { background-color: #eff2f4; border-top: 1px solid var(--border-color); padding: 20px 0; }
+        .footer-bottom-inner { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: var(--text-gray); }
+
+        </style>
+</head>
+<body>
+
+
+   <div style="background-color: #fff; border-bottom: 1px solid var(--border-color);">
+        <header class="container-1 main-header">
+          <div class="brand-logo">
+                <a href="Index.html"><img src="./assets/logo-colored.svg" alt="Logo"></a>
+            </div>
+            
+            <div class="search-wrapper">
+                <input type="text" placeholder="Search">
+                <select>
+                    <option>All category</option>
+                </select>
+                <button>Search</button>
+            </div>
+
+            <div class="header-actions">
+                <div class="action-item">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Profile</span>
+                </div>
+                <div class="action-item">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    <span>Message</span>
+                </div>
+                <div class="action-item">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Orders</span>
+                </div>
+                <div class="action-item">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>My cart</span>
+                </div>
+            </div>
+        </header>
+    </div>
+<div style="background-color: #fff; border-bottom: 1px solid var(--border-color);">
+        <nav class="container-1 top-navbar">
+            <div class="nav-links">
+                <a href="#"><i class="fa-solid fa-bars"></i> All category</a>
+                <a href="#">Hot offers</a>
+                <a href="#">Gift boxes</a>
+                <a href="#">Projects</a>
+                <a href="#">Menu item</a>
+                <a href="#">Help <i class="fa-solid fa-chevron-down" style="font-size:12px; margin-left:4px; margin-right:0;"></i></a>
+            </div>
+            <div class="nav-actions">
+                <span>English, USD <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i></span>
+                <span>Ship to <img src="https://upload.wikimedia.org/wikipedia/en/b/ba/Flag_of_Germany.svg" alt="DE" style="height:14px; margin-left:4px; border-radius:2px;"> <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i></span>
+            </div>
+        </nav>
+    </div>
+     <main class="container">
+        <div class="breadcrumbs">
+            <a href="Index.html">Home</a> <i class="fa-solid fa-chevron-right"></i>
+            <a href="#">Clothings</a> <i class="fa-solid fa-chevron-right"></i>
+            <a href="#">Men's wear</a> <i class="fa-solid fa-chevron-right"></i>
+            <a href="#">Summer clothing</a>
+        </div>
+
+    <div class="container-1 main-content">
+        
+        <aside class="sidebar">
+            <div class="filter-group">
+                <div class="filter-title">Category <i class="fa-solid fa-chevron-up" style="color:#8b96a5; font-size:12px;"></i></div>
+                <ul class="filter-list">
+                    <li><a href="#">Mobile accessory</a></li>
+                    <li><a href="#">Electronics</a></li>
+                    <li><a href="#">Smartphones</a></li>
+                    <li><a href="#">Modern tech</a></li>
+                </ul>
+                <span class="see-all">See all</span>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Brands <i class="fa-solid fa-chevron-up" style="color:#8b96a5; font-size:12px;"></i></div>
+                <label class="checkbox-item"><input type="checkbox" checked> Samsung</label>
+                <label class="checkbox-item"><input type="checkbox" checked> Apple</label>
+                <label class="checkbox-item"><input type="checkbox"> Huawei</label>
+                <label class="checkbox-item"><input type="checkbox" checked> Pocco</label>
+                <label class="checkbox-item"><input type="checkbox"> Lenovo</label>
+                <span class="see-all">See all</span>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Features <i class="fa-solid fa-chevron-up" style="color:#8b96a5; font-size:12px;"></i></div>
+                <label class="checkbox-item"><input type="checkbox" checked> Metallic</label>
+                <label class="checkbox-item"><input type="checkbox"> Plastic cover</label>
+                <label class="checkbox-item"><input type="checkbox"> 8GB Ram</label>
+                <label class="checkbox-item"><input type="checkbox"> Super power</label>
+                <label class="checkbox-item"><input type="checkbox"> Large Memory</label>
+                <span class="see-all">See all</span>
+            </div>
+
+            <div class="filter-group" style="padding-bottom:5px;">
+                <div class="filter-title" style="margin-bottom:0;">Price range <i class="fa-solid fa-chevron-down" style="color:#8b96a5; font-size:12px;"></i></div>
+            </div>
+            <div class="filter-group" style="padding-bottom:5px;">
+                <div class="filter-title" style="margin-bottom:0;">Condition <i class="fa-solid fa-chevron-down" style="color:#8b96a5; font-size:12px;"></i></div>
+            </div>
+            <div class="filter-group" style="padding-bottom:5px;">
+                <div class="filter-title" style="margin-bottom:0;">Ratings <i class="fa-solid fa-chevron-down" style="color:#8b96a5; font-size:12px;"></i></div>
+            </div>
+            <div class="filter-group" style="border-bottom: 1px solid var(--border-color); padding-bottom:15px;">
+                <div class="filter-title" style="margin-bottom:0;">Manufacturer <i class="fa-solid fa-chevron-down" style="color:#8b96a5; font-size:12px;"></i></div>
+            </div>
+        </aside>
+
+        <div class="content-area">
+            
+            <div class="content-toolbar">
+                <div class="items-count">12,911 items in <strong>Mobile accessory</strong></div>
+                <div class="toolbar-actions">
+                    <label class="verified-box"><input type="checkbox"> Verified only</label>
+                    <select class="sort-select">
+                        <option>Featured</option>
+                    </select>
+                    <div class="view-toggles">
+                        <button class="active"><i class="fa-solid fa-table-cells"></i></button>
+                        <button><i class="fa-solid fa-bars"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-grid">
+                
+                <div class="grid-card">
+                    <div class="card-img-wrap">
+                        <img src="./assets/Image/tech/image 33.png" alt="Red Smartphone" width="230px">
+                    </div>
+                    <div class="card-body">
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="price-current">$99.50</span>
+                                <span class="price-old">$1128.00</span>
+                            </div>
+                            <button class="btn-heart" onclick="this.classList.toggle('active')"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="rating-row">
+                            <span class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star empty"></i>
+                            </span>
+                            <span class="score">7.5</span>
+                        </div>
+                        <div class="title-row">
+                            GoPro HERO6 4K Action<br>Camera - Black
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-card">
+                    <div class="card-img-wrap">
+                        <img src="./assets/Image/tech/images.jfif" alt="Tablet">
+                    </div>
+                    <div class="card-body">
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="price-current">$99.50</span>
+                                <span class="price-old">$1128.00</span>
+                            </div>
+                            <button class="btn-heart" onclick="this.classList.toggle('active')"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="rating-row">
+                            <span class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star empty"></i>
+                            </span>
+                            <span class="score">7.5</span>
+                        </div>
+                        <div class="title-row">
+                            GoPro HERO6 4K Action<br>Camera - Black
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-card">
+                    <div class="card-img-wrap">
+                        <img src="./assets/Image/tech/image 32.png" alt="Laptop" ,,>
+                    </div>
+                    <div class="card-body">
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="price-current">$99.50</span>
+                                <span class="price-old">$1128.00</span>
+                            </div>
+                            <button class="btn-heart" onclick="this.classList.toggle('active')"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="rating-row">
+                            <span class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star empty"></i>
+                            </span>
+                            <span class="score">7.5</span>
+                        </div>
+                        <div class="title-row">
+                            GoPro HERO6 4K Action<br>Camera - Black
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid-card">
+                    <div class="card-img-wrap">
+                        <img src="https://placehold.co/180x200/ef4444/white?text=Phone" alt="Red Smartphone">
+                    </div>
+                    <div class="card-body">
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="price-current">$99.50</span>
+                                <span class="price-old">$1128.00</span>
+                            </div>
+                            <button class="btn-heart" onclick="this.classList.toggle('active')"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="rating-row">
+                            <span class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star empty"></i>
+                            </span>
+                            <span class="score">7.5</span>
+                        </div>
+                        <div class="title-row">
+                            GoPro HERO6 4K Action<br>Camera - Black
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <section class="newsletter">
+        <div class="container">
+            <h3>Subscribe on our newsletter</h3>
+            <p>Get daily news on upcoming offers from many suppliers all over the world</p>
+            <form class="subscribe-form" onsubmit="event.preventDefault();">
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-envelope" style="color:#a0a0a0;"></i>
+                    <input type="email" placeholder="Email">
+                </div>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+  <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="brand-logo" style="font-size: 22px;">
+                    <div class="" style="font-size: 16px; padding: 5px 8px;"><a href="Index.html"><img src="./assets/logo-colored.svg"> </a></div>
+                    
+                </div>
+                <p>Best information about the company gies here but now lorem ipsum is</p>
+                <div class="social-row">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-linkedin-in"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Find store</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Blogs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Partnership</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Find store</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Blogs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Information</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Money Refund</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Contact us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>For users</h4>
+                <ul>
+                    <li><a href="#">Login</a></li>
+                    <li><a href="#">Register</a></li>
+                    <li><a href="#">Settings</a></li>
+                    <li><a href="#">My Orders</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Get app</h4>
+                <div class="app-badges">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play">
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <div>© 2023 Ecommerce.</div>
+                <div style="cursor:pointer;">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="US" style="height:12px; border-radius:1px; margin-right:4px;">
+                    English <i class="fa-solid fa-chevron-up" style="font-size:10px; margin-left:4px;"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+   
+
+</body>
+</html>

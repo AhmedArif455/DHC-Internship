@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Base Variables & Reset --- */
+        :root {
+            --primary-blue: #0d6efd;
+            --text-main: #1c1c1c;
+            --text-muted: #8b96a5;
+            --text-gray: #505050;
+            --border-color: #e3e8ee;
+            --bg-main: #f7fafc;
+            --bg-card: #ffffff;
+            --success-green: #00b517;
+            --danger-red: #fa3434;
+            --orange: #ff9017;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.5; font-size: 15px; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 15px; }
+        .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; }
+
+        /* --- Header --- */
+         .top-navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-color); background: #fff; font-size: 14px; }
+        .nav-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; font-weight: 500;}
+        .nav-links i { margin-right: 6px; font-size: 16px; }
+        .nav-actions { display: flex; gap: 24px; font-weight: 500; }
+        .nav-actions span { cursor: pointer; display: flex; align-items: center; gap: 6px; }
+
+       .main-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; background: #fff; gap: 20px; flex-wrap: wrap; }
+        .brand-logo { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 700; color: var(--primary-blue); }
+        .brand-icon { background: var(--primary-blue); color: white; padding: 6px 10px; border-radius: 6px; font-size: 20px; }
+        
+        .search-wrapper { flex: 1; max-width: 660px; display: flex; border: 2px solid var(--primary-blue); border-radius: 6px; overflow: hidden; height: 42px; }
+        .search-wrapper input { flex: 1; border: none; padding: 0 15px; outline: none; font-size: 15px; }
+        .search-wrapper select { border: none; border-left: 1px solid var(--border-color); padding: 0 15px; outline: none; background: #fff; color: var(--text-main); font-size: 15px; cursor: pointer; }
+        .search-wrapper button { background: var(--primary-blue); color: white; border: none; padding: 0 25px; font-weight: 500; font-size: 15px; cursor: pointer; }
+  .header-actions { display: flex; gap: 20px; }
+        .action-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 12px; cursor: pointer; }
+        .action-item i { font-size: 20px; }
+
+        /* --- Page Title --- */
+        .page-title { font-size: 24px; font-weight: 600; margin: 30px 0 20px 0; color: var(--text-main); }
+
+        /* --- Cart Layout --- */
+        .cart-layout { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 30px; flex-wrap: wrap; }
+        
+        /* Left Column: Cart Items */
+        .cart-items-wrapper { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px; }
+        
+        .cart-list { padding: 20px; }
+        .cart-item { display: flex; gap: 15px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; flex-wrap: wrap; }
+        .cart-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        
+        .item-img { width: 80px; height: 80px; border: 1px solid var(--border-color); border-radius: 6px; padding: 5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #f8fafc; }
+        .item-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        
+        .item-details { flex: 1; min-width: 200px; }
+        .item-title { font-size: 16px; font-weight: 500; color: var(--text-main); margin-bottom: 5px; }
+        .item-specs { font-size: 14px; color: var(--text-muted); margin-bottom: 5px; }
+        .item-seller { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+        
+        .item-actions { display: flex; gap: 10px; }
+        .btn-action { background: #fff; border: 1px solid var(--border-color); color: var(--danger-red); padding: 6px 12px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; }
+        .btn-save { color: var(--primary-blue); }
+
+        .item-price-qty { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 15px; }
+        .item-price { font-size: 16px; font-weight: 600; color: var(--text-main); }
+        .qty-select { padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; outline: none; font-size: 14px; cursor: pointer; background: #fff; }
+
+        .cart-bottom-actions { display: flex; justify-content: space-between; padding-top: 20px; border-top: 1px solid var(--border-color); }
+        .btn-blue { background: var(--primary-blue); color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px; }
+        .btn-outline { background: #fff; color: var(--primary-blue); border: 1px solid var(--border-color); padding: 10px 20px; border-radius: 6px; font-weight: 500; cursor: pointer; font-size: 15px; }
+
+        /* Trust Badges */
+        .trust-badges { display: flex; gap: 30px; margin-top: 10px; flex-wrap: wrap; }
+        .badge-item { display: flex; align-items: center; gap: 10px; }
+        .badge-icon { width: 40px; height: 40px; background: #e3e8ee; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 18px; }
+        .badge-text h4 { font-size: 15px; font-weight: 500; color: var(--text-main); line-height: 1.2; }
+        .badge-text p { font-size: 13px; color: var(--text-muted); }
+
+        /* Right Column: Checkout Summary */
+        .summary-sidebar { width: 280px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; }
+        
+        .coupon-card { padding: 20px; }
+        .coupon-title { font-size: 15px; color: var(--text-gray); margin-bottom: 10px; }
+        .coupon-input-group { display: flex; border: 1px solid var(--border-color); border-radius: 4px; overflow: hidden; }
+        .coupon-input-group input { flex: 1; padding: 10px; border: none; outline: none; font-size: 14px; width: 100%; }
+        .coupon-input-group button { background: #fff; color: var(--primary-blue); border: none; border-left: 1px solid var(--border-color); padding: 0 15px; font-weight: 500; cursor: pointer; }
+
+        .checkout-card { padding: 20px; }
+        .summary-row { display: flex; justify-content: space-between; font-size: 15px; color: var(--text-gray); margin-bottom: 12px; }
+        .summary-row.discount { color: var(--danger-red); }
+        .summary-row.tax { color: var(--success-green); }
+        .summary-divider { height: 1px; background: var(--border-color); margin: 15px 0; }
+        .summary-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 600; color: var(--text-main); margin-bottom: 20px; }
+        
+        .btn-checkout { background: var(--success-green); color: #fff; border: none; width: 100%; padding: 14px; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; margin-bottom: 15px; }
+        .payment-icons { display: flex; justify-content: center; gap: 8px; }
+        .payment-icons img { height: 20px; object-fit: contain; }
+
+        /* --- Saved for Later Section --- */
+        .saved-section { padding: 20px; margin-bottom: 40px; }
+        .saved-title { font-size: 18px; font-weight: 600; color: var(--text-main); margin-bottom: 20px; }
+        .saved-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .saved-card { display: flex; flex-direction: column; }
+        .saved-img { background: #f8fafc; border-radius: 6px; height: 200px; display: flex; align-items: center; justify-content: center; padding: 20px; margin-bottom: 15px; border: 1px solid #f8fafc; }
+        .saved-img img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+        .saved-price { font-size: 18px; font-weight: 600; color: var(--text-main); margin-bottom: 5px; }
+        .saved-desc { font-size: 15px; color: var(--text-gray); line-height: 1.4; margin-bottom: 15px; flex: 1; }
+        .btn-move-cart { background: #fff; border: 1px solid var(--border-color); color: var(--primary-blue); border-radius: 6px; padding: 8px; font-weight: 500; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-move-cart i { font-size: 16px; }
+
+        /* --- Promo Banner --- */
+        .promo-banner { background-color: var(--primary-blue); border-radius: 6px; padding: 30px 40px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; position: relative; overflow: hidden; flex-wrap: wrap; gap: 20px; }
+        .promo-banner::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 35%; background-color: #005ce6; transform: skewX(-20deg); transform-origin: top; z-index: 1; }
+        .promo-text { position: relative; z-index: 2; color: white; }
+        .promo-text h2 { font-size: 24px; font-weight: 600; margin-bottom: 6px; }
+        .promo-text p { font-size: 16px; color: rgba(255,255,255,0.8); }
+        .promo-btn { position: relative; z-index: 2; background-color: var(--orange); color: white; padding: 10px 24px; border-radius: 6px; font-size: 16px; font-weight: 500; border: none; cursor: pointer; }
+
+        /* --- Footer --- */
+        .main-footer { background: #fff; border-top: 1px solid var(--border-color); padding-top: 40px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr repeat(5, 1fr); gap: 30px; margin-bottom: 40px; }
+        .footer-brand p { font-size: 15px; color: var(--text-gray); margin: 16px 0; line-height: 1.5; padding-right: 20px; }
+        .social-row { display: flex; gap: 10px; }
+        .social-row i { width: 32px; height: 32px; background-color: #bdc4cd; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; }
+        
+        .footer-col h4 { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--text-main); }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: var(--text-muted); font-size: 15px; }
+        .app-badges img { height: 38px; margin-bottom: 10px; border-radius: 4px; cursor: pointer; display: block; }
+
+        .footer-bottom { background-color: #eff2f4; border-top: 1px solid var(--border-color); padding: 20px 0; }
+        .footer-bottom-inner { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: var(--text-gray); }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .cart-layout { flex-direction: column; }
+            .summary-sidebar { width: 100%; }
+            .saved-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(3, 1fr); }
+            .footer-brand { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 576px) {
+            .item-price-qty { align-items: flex-start; text-align: left; width: 100%; flex-direction: row; justify-content: space-between; }
+            .cart-bottom-actions { flex-direction: column; gap: 10px; }
+            .btn-blue, .btn-outline { width: 100%; justify-content: center; }
+            .trust-badges { flex-direction: column; gap: 15px; }
+            .saved-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .promo-banner { text-align: center; justify-content: center; padding: 20px; }
+            .promo-banner::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+
+    <div style="background-color: #fff; border-bottom: 1px solid var(--border-color);">
+        <header class="container main-header">
+            <div class="brand-logo">
+                <a href="Index.html"><img src="./assets/logo-colored.svg" alt="Logo"></a>
+            </div>
+            
+            <!-- <div class="search-wrapper">
+                <input type="text" placeholder="Search">
+                <select>
+                    <option>All category</option>
+                </select>
+                <button>Search</button>
+            </div> -->
+
+            <div class="header-actions">
+                <div class="action-item">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Profile</span>
+                </div>
+                <div class="action-item">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    <span>Message</span>
+                </div>
+                <div class="action-item">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Orders</span>
+                </div>
+                <div class="action-item">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>My cart</span>
+                </div>
+            </div>
+        </header>
+    </div>
+<!-- <div style="background-color: #fff; border-bottom: 1px solid var(--border-color);">
+        <nav class="container top-navbar">
+            <div class="nav-links">
+                <a href="#"><i class="fa-solid fa-bars"></i> All category</a>
+                <a href="#">Hot offers</a>
+                <a href="#">Gift boxes</a>
+                <a href="#">Projects</a>
+                <a href="#">Menu item</a>
+                <a href="#">Help <i class="fa-solid fa-chevron-down" style="font-size:12px; margin-left:4px; margin-right:0;"></i></a>
+            </div>
+            <div class="nav-actions">
+                <span>English, USD <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i></span>
+                <span>Ship to <img src="https://upload.wikimedia.org/wikipedia/en/b/ba/Flag_of_Germany.svg" alt="DE" style="height:14px; margin-left:4px; border-radius:2px;"> <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i></span>
+            </div>
+        </nav>
+    </div> -->
+
+    <main class="container">
+        <h2 class="page-title">My cart (3)</h2>
+
+        <div class="cart-layout">
+            
+            <div class="cart-items-wrapper">
+                <div class="card cart-list">
+                    
+                    <div class="cart-item">
+                        <div class="item-img">
+                            <img src="./assets/Layout/alibaba/Image/cloth/Bitmap.png" alt="T-Shirt">
+                        </div>
+                        <div class="item-details">
+                            <h3 class="item-title">T-shirts with multiple colors, for men and lady</h3>
+                            <p class="item-specs">Size: medium, Color: blue, Material: Plastic</p>
+                            <p class="item-seller">Seller: Artel Market</p>
+                            <div class="item-actions">
+                                <button class="btn-action">Remove</button>
+                                <button class="btn-action btn-save">Save for later</button>
+                            </div>
+                        </div>
+                        <div class="item-price-qty">
+                            <div class="item-price">$78.99</div>
+                            <select class="qty-select">
+                                <option>Qty: 9</option>
+                                <option>Qty: 10</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="cart-item">
+                        <div class="item-img">
+                            <img src="./assets/Layout/alibaba/Image/cloth/image 26.png" alt="Bag">
+                        </div>
+                        <div class="item-details">
+                            <h3 class="item-title">T-shirts with multiple colors, for men and lady</h3>
+                            <p class="item-specs">Size: medium, Color: blue, Material: Plastic</p>
+                            <p class="item-seller">Seller: Best factory LLC</p>
+                            <div class="item-actions">
+                                <button class="btn-action">Remove</button>
+                                <button class="btn-action btn-save">Save for later</button>
+                            </div>
+                        </div>
+                        <div class="item-price-qty">
+                            <div class="item-price">$39.00</div>
+                            <select class="qty-select">
+                                <option>Qty: 3</option>
+                                <option>Qty: 4</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="cart-item">
+                        <div class="item-img">
+                            <img src="./assets/Image/interior/6.png" alt="Lamp">
+                        </div>
+                        <div class="item-details">
+                            <h3 class="item-title">T-shirts with multiple colors, for men and lady</h3>
+                            <p class="item-specs">Size: medium, Color: blue, Material: Plastic</p>
+                            <p class="item-seller">Seller: Artel Market</p>
+                            <div class="item-actions">
+                                <button class="btn-action">Remove</button>
+                                <button class="btn-action btn-save">Save for later</button>
+                            </div>
+                        </div>
+                        <div class="item-price-qty">
+                            <div class="item-price">$170.50</div>
+                            <select class="qty-select">
+                                <option>Qty: 1</option>
+                                <option>Qty: 2</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="cart-bottom-actions">
+                        <button class="btn-blue"><i class="fa-solid fa-arrow-left"></i> Back to shop</button>
+                        <button class="btn-outline">Remove all</button>
+                    </div>
+                </div>
+
+                <div class="trust-badges">
+                    <div class="badge-item">
+                        <div class="badge-icon"><i class="fa-solid fa-lock"></i></div>
+                        <div class="badge-text">
+                            <h4>Secure payment</h4>
+                            <p>Have you ever finally just</p>
+                        </div>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-icon"><i class="fa-solid fa-message"></i></div>
+                        <div class="badge-text">
+                            <h4>Customer support</h4>
+                            <p>Have you ever finally just</p>
+                        </div>
+                    </div>
+                    <div class="badge-item">
+                        <div class="badge-icon"><i class="fa-solid fa-truck"></i></div>
+                        <div class="badge-text">
+                            <h4>Free delivery</h4>
+                            <p>Have you ever finally just</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-sidebar">
+                
+                <div class="card coupon-card">
+                    <div class="coupon-title">Have a coupon?</div>
+                    <div class="coupon-input-group">
+                        <input type="text" placeholder="Add coupon">
+                        <button>Apply</button>
+                    </div>
+                </div>
+
+                <div class="card checkout-card">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>$1403.97</span>
+                    </div>
+                    <div class="summary-row discount">
+                        <span>Discount:</span>
+                        <span>- $60.00</span>
+                    </div>
+                    <div class="summary-row tax">
+                        <span>Tax:</span>
+                        <span>+ $14.00</span>
+                    </div>
+                    
+                    <div class="summary-divider"></div>
+                    
+                    <div class="summary-total">
+                        <span>Total:</span>
+                        <span>$1357.97</span>
+                    </div>
+
+                    <button class="btn-checkout">Checkout</button>
+                    
+                    <div class="payment-icons">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/2560px-PayPal.svg.png" alt="PayPal">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" alt="Visa">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <section class="card saved-section">
+            <h3 class="saved-title">Saved for later</h3>
+            <div class="saved-grid">
+                
+                <div class="saved-card">
+                    <div class="saved-img"><img src="./assets/Image/tech/image 32.png" alt="Product" width="230px"></div>
+                    <div class="saved-price">$99.50</div>
+                    <div class="saved-desc">GoPro HERO6 4K Action Camera - Black</div>
+                    <button class="btn-move-cart"><i class="fa-solid fa-cart-shopping"></i> Move to cart</button>
+                </div>
+                
+                <div class="saved-card">
+                    <div class="saved-img"><img src="./assets/Image/tech/images.jfif" alt="Product"></div>
+                    <div class="saved-price">$99.50</div>
+                    <div class="saved-desc">GoPro HERO6 4K Action Camera - Black</div>
+                    <button class="btn-move-cart"><i class="fa-solid fa-cart-shopping"></i> Move to cart</button>
+                </div>
+
+                <div class="saved-card">
+                    <div class="saved-img"><img src="./assets/Image/tech/8.png" alt="Product"></div>
+                    <div class="saved-price">$99.50</div>
+                    <div class="saved-desc">GoPro HERO6 4K Action Camera - Black</div>
+                    <button class="btn-move-cart"><i class="fa-solid fa-cart-shopping"></i> Move to cart</button>
+                </div>
+
+                <div class="saved-card">
+                    <div class="saved-img"><img src="./assets/Image/tech/image 34.png" alt="Product"></div>
+                    <div class="saved-price">$99.50</div>
+                    <div class="saved-desc">GoPro HERO6 4K Action Camera - Black</div>
+                    <button class="btn-move-cart"><i class="fa-solid fa-cart-shopping"></i> Move to cart</button>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="promo-banner">
+            <div class="promo-text">
+                <h2>Super discount on more than 100 USD</h2>
+                <p>Have you ever finally just write dummy info</p>
+            </div>
+            <button class="promo-btn">Shop now</button>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="brand-logo" style="font-size: 22px;">
+                    <div class="brand-icon" style="font-size: 16px; padding: 5px 8px;"><i class="fa-solid fa-bag-shopping"></i></div>
+                    Brand
+                </div>
+                <p>Best information about the company gies here but now lorem ipsum is</p>
+                <div class="social-row">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-linkedin-in"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Find store</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Blogs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Partnership</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Find store</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Blogs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Information</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Money Refund</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Contact us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>For users</h4>
+                <ul>
+                    <li><a href="#">Login</a></li>
+                    <li><a href="#">Register</a></li>
+                    <li><a href="#">Settings</a></li>
+                    <li><a href="#">My Orders</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Get app</h4>
+                <div class="app-badges">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play">
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <div>© 2023 Ecommerce.</div>
+                <div style="cursor:pointer;">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg" alt="US" style="height:12px; border-radius:1px; margin-right:4px;">
+                    English <i class="fa-solid fa-chevron-up" style="font-size:10px; margin-left:4px;"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
